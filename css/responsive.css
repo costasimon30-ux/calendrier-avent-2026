@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Responsive — mobile d'abord (3 colonnes), puis tablette (4) et ordinateur (6).
+   ========================================================================== */
+
+@media (max-width: 359px) {
+  :root { --gutter: 12px; }
+  .calendar { gap: 12px 8px; }
+  .tool { width: 40px; height: 40px; }
+  .toolbar { gap: 6px; }
+  .reveal { padding: 26px 16px 18px; }
+  .door.door-final { padding: 12px; gap: 10px; }
+}
+
+@media (min-width: 560px) {
+  :root { --gutter: 24px; }
+  .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; }
+  .progress { padding: 22px 28px 20px; }
+  .snowman { width: 100px; }
+  .bubble { left: calc(8% + 88px); bottom: 235px; }
+}
+
+@media (min-width: 900px) {
+  :root { --gutter: 32px; }
+  .main { padding-top: calc(var(--safe-t) + 112px); }
+  .calendar { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 22px; }
+  .progress { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .countdown-card { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .door.door-final { --fw: 170px; justify-content: center; gap: 28px; padding: 18px 28px; }
+  .door-final-text { align-items: flex-start; }
+  .toolbar { top: calc(var(--safe-t) + 72px); }
+}
+
+/* Téléphone en mode paysage : la fenêtre est basse, on compacte les modales */
+@media (max-height: 520px) and (orientation: landscape) {
+  .stage { min-height: 86dvh; }
+  .stage-gift { width: min(44vh, 220px); }
+  .visual { width: 120px; height: 120px; margin-top: 6px; }
+  .reveal { padding: 22px 18px 16px; }
+  .modal-inner { width: min(100% - 28px, 560px); }
+  .intro-inner { padding: 8px 0; }
+}

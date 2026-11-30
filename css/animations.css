@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Animations — séparées pour garder main.css lisible.
+   Tout est neutralisé plus bas si l'utilisatrice préfère réduire les animations.
+   ========================================================================== */
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes halo { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.5) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes door-in { from { opacity: 0; transform: translateY(18px) scale(.7) rotate(var(--rot, 0deg)); } to { opacity: 1; transform: rotate(var(--rot, 0deg)); } }
+@keyframes wobble {
+  0%, 100% { transform: rotate(var(--rot, 0deg)); }
+  15% { transform: translateX(-6px) rotate(-7deg); } 30% { transform: translateX(6px) rotate(7deg); }
+  45% { transform: translateX(-4px) rotate(-4deg); } 60% { transform: translateX(4px) rotate(4deg); } 80% { transform: translateX(-2px) rotate(-2deg); }
+}
+@keyframes lock-jig { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-22deg) scale(1.25); } 50% { transform: rotate(18deg) scale(1.25); } 75% { transform: rotate(-10deg) scale(1.15); } }
+@keyframes emoji-pop { from { opacity: 0; transform: translateY(10px) scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes honor-pop { from { opacity: 0; transform: scale(.4) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes boing { 0% { transform: scale(1, 1); } 25% { transform: scale(1.14, .84); } 50% { transform: scale(.9, 1.14) translateY(-8px); } 75% { transform: scale(1.05, .96); } 100% { transform: scale(1); } }
+@keyframes santa-fly {
+  0% { opacity: 0; transform: translate(105vw, 0) rotate(-4deg); } 4% { opacity: 1; }
+  50% { transform: translate(45vw, -26px) rotate(3deg); } 96% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-30vw, 8px) rotate(-3deg); }
+}
+@keyframes splash-pulse { 0%, 100% { transform: scale(.9) rotate(0deg); opacity: .8; } 50% { transform: scale(1.15) rotate(20deg); opacity: 1; } }
+@keyframes final-glow { 0%, 100% { box-shadow: 0 0 0 4px rgba(234, 199, 123, .12), 0 14px 34px rgba(0, 0, 0, .45), 0 0 26px rgba(234, 199, 123, .22), inset 0 0 30px rgba(234, 199, 123, .1); } 50% { box-shadow: 0 0 0 6px rgba(234, 199, 123, .22), 0 14px 34px rgba(0, 0, 0, .45), 0 0 54px rgba(234, 199, 123, .55), inset 0 0 40px rgba(234, 199, 123, .22); } }
+@keyframes heart-up { 0% { opacity: 0; transform: translateY(0) scale(.7); } 15% { opacity: .75; } 100% { opacity: 0; transform: translateY(-460px) scale(1.15) rotate(18deg); } }
+@keyframes stripes { to { background-position: 25.46px 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.bulb { animation: twinkle-bulb 2.6s ease-in-out infinite; }
+.bulb.b1 { animation-delay: -.7s; } .bulb.b2 { animation-delay: -1.4s; } .bulb.b3 { animation-delay: -2s; }
+@keyframes twinkle-bulb { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+
+.door { animation: door-in .7s cubic-bezier(.2, 1.3, .4, 1) backwards; animation-delay: calc(var(--i) * 38ms); }
+.door.wobble { animation: wobble .6s ease-in-out; animation-delay: 0s; }
+.door.wobble .door-lock { animation: lock-jig .6s ease-in-out; transform-origin: 50% 20%; }
+.door.is-available .spark.s1 { animation: twinkle 2.2s ease-in-out infinite; }
+.door.is-available .spark.s2 { animation: twinkle 2.2s ease-in-out -.8s infinite; }
+.door.is-available .spark.s3 { animation: twinkle 2.2s ease-in-out -1.5s infinite; }
+.door-final.is-available .g-star { animation: twinkle-bulb 1.8s ease-in-out infinite; }
+.fill { animation: stripes 1.6s linear infinite; }
+
+/* ------------------------------ Scène d'ouverture ------------------------------ */
+.gift-svg .g-emoji, .gift-svg .g-glow, .gift-svg .g-inner, .gift-svg .g-bow, .gift-svg .g-lid, .gift-svg .rib-v, .gift-svg .rib-h { transform-box: view-box; }
+.gift-svg .g-bow, .gift-svg .rib-v, .gift-svg .rib-h { transform-box: fill-box; transform-origin: center; }
+.gift-svg .g-emoji { transform-box: fill-box; transform-origin: 50% 100%; }
+.gift-svg .g-lid { transform-origin: 112px 36px; }
+
+.stage .stage-gift { animation: gift-in .8s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes gift-in { from { opacity: 0; transform: translateY(40px) scale(.5); } to { opacity: 1; transform: none; } }
+
+.stage.do-shake .stage-gift { animation: shake 1.05s ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: rotate(0); } 10% { transform: translateX(-7px) rotate(-5deg); } 20% { transform: translateX(7px) rotate(5deg); }
+  30% { transform: translateX(-9px) rotate(-6deg); } 40% { transform: translateX(9px) rotate(6deg); } 50% { transform: translateX(-9px) rotate(-6deg) scale(1.03); }
+  60% { transform: translateX(9px) rotate(6deg) scale(1.03); } 75% { transform: translateX(-5px) rotate(-3deg); } 90% { transform: translateX(3px) rotate(2deg); }
+}
+.stage.do-shake-hard .stage-gift { animation: shake-hard 1.9s ease-in; }
+@keyframes shake-hard {
+  0% { transform: rotate(0) scale(1); filter: brightness(1); } 15% { transform: translateX(-5px) rotate(-3deg) scale(1.01); } 25% { transform: translateX(5px) rotate(3deg) scale(1.02); }
+  40% { transform: translateX(-9px) rotate(-6deg) scale(1.04); filter: brightness(1.15); } 55% { transform: translateX(9px) rotate(6deg) scale(1.06); }
+  70% { transform: translateX(-12px) rotate(-8deg) scale(1.08); filter: brightness(1.3); } 82% { transform: translateX(12px) rotate(8deg) scale(1.1); }
+  92% { transform: translateX(-8px) rotate(-5deg) scale(1.12); filter: brightness(1.5); } 100% { transform: scale(1.12); filter: brightness(1.6); }
+}
+.stage.do-shake-hard .stage-gift { animation-fill-mode: forwards; }
+
+.stage.do-untie .g-bow { animation: bow-fly .9s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes bow-fly { 0% { transform: none; opacity: 1; } 35% { transform: translateY(-14px) rotate(-8deg) scale(1.12); opacity: 1; } 100% { transform: translateY(-95px) translateX(24px) rotate(35deg) scale(.8); opacity: 0; } }
+.stage.do-untie .rib-v, .stage.do-untie .rib-h { animation: rib-out .75s ease-in .2s forwards; }
+@keyframes rib-out { 0% { transform: none; opacity: 1; } 100% { transform: scaleX(.05); opacity: 0; } }
+.stage.do-untie .rib-h { animation-name: rib-out-h; }
+@keyframes rib-out-h { 0% { transform: none; opacity: 1; } 100% { transform: scaleY(.05); opacity: 0; } }
+
+.stage.do-open .g-lid { animation: lid-open 1s cubic-bezier(.3, 1.5, .5, 1) forwards; }
+@keyframes lid-open { to { transform: rotate(46deg) translate(12px, -22px); } }
+.stage.do-open .g-inner { opacity: 1; }
+.stage.do-open .g-glow { animation: glow-in 1s ease-out forwards, glow-pulse 1.8s ease-in-out 1s infinite; }
+@keyframes glow-in { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1.5); } }
+@keyframes glow-pulse { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.stage.do-open .g-glow { transform-box: fill-box; transform-origin: center; }
+.stage.do-open .g-emoji { animation: emoji-rise 1.1s cubic-bezier(.2, 1.3, .4, 1) .12s forwards; }
+@keyframes emoji-rise { from { opacity: 0; transform: translateY(14px) scale(.3); } 60% { opacity: 1; } to { opacity: 1; transform: translateY(-38px) scale(1.55); } }
+.stage.do-open .rays { animation: rays-in 1.1s ease-out forwards, spin 22s linear infinite; }
+@keyframes rays-in { from { opacity: 0; } to { opacity: .9; } }
+.stage-final.do-open .rays { animation: rays-in 1.1s ease-out forwards, spin 12s linear infinite; }
+
+/* ------------------------------ Révélation ------------------------------ */
+.reveal-in { animation: reveal-in .75s cubic-bezier(.2, 1.1, .3, 1) both; }
+@keyframes reveal-in { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
+.reveal-in > :not(.stitch-peek) { animation: fade-up .6s ease-out both; }
+.reveal-in > :nth-child(2) { animation-delay: .1s; } .reveal-in > :nth-child(3) { animation-delay: .22s; } .reveal-in > :nth-child(4) { animation-delay: .34s; }
+.reveal-in > :nth-child(5) { animation-delay: .5s; } .reveal-in > :nth-child(6) { animation-delay: .66s; } .reveal-in > :nth-child(7) { animation-delay: .8s; } .reveal-in > :nth-child(8) { animation-delay: .9s; }
+.reveal-in .visual .product-svg, .reveal-in .visual-photo { animation: product-pop .9s cubic-bezier(.2, 1.4, .4, 1) .25s both; }
+@keyframes product-pop { from { opacity: 0; transform: scale(.3) rotate(-14deg); } to { opacity: 1; transform: none; } }
+.reveal-final .visual { animation: bob 3.4s ease-in-out infinite; }
+.reveal-final { background-size: 200% 200%; }
+.stitch-peek { animation: peek .8s cubic-bezier(.2, 1.4, .4, 1) .6s both; }
+@keyframes peek { from { transform: translate(-50%, 40px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+.letter-line, .letter .reveal-actions, .letter-kicker, .letter-title { animation: fade-up .9s ease-out both; }
+.letter-title { animation-delay: .1s; }
+.letter-line, .letter .reveal-actions { animation-delay: var(--d, 0s); }
+
+/* ------------------------------ Introduction ------------------------------ */
+.intro { opacity: 0; transition: opacity .8s ease; }
+.intro.is-on { opacity: 1; }
+.intro.is-leaving { opacity: 0; }
+.intro.is-leaving .intro-inner { transform: scale(1.06); transition: transform .7s ease; }
+.intro.is-on .intro-star { animation: fade-up 1s ease-out .1s both, splash-pulse 3s ease-in-out 1s infinite; }
+.intro.is-on .intro-title { animation: fade-up 1.2s ease-out .35s both; }
+.intro.is-on .intro-sub { animation: fade-up 1.2s ease-out .9s both; }
+.intro.is-on .intro-text p { animation: fade-up 1s ease-out var(--d) both; }
+.intro.is-on #intro-start { animation: fade-up 1s ease-out var(--d) both; }
+.intro.fast .intro-star, .intro.fast .intro-title, .intro.fast .intro-sub, .intro.fast .intro-text p, .intro.fast #intro-start { animation-delay: 0s !important; animation-duration: .25s !important; }
+
+/* ------------------------------ Réduction des animations ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .santa { display: none !important; }
+  .rays { display: none; }
+}

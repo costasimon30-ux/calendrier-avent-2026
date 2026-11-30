@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>24 jours de gourmandises</title>
+  <meta name="description" content="Un calendrier de l'Avent croustillant, rien que pour toi.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#102D24">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph : volontairement sans aucun indice sur les cadeaux -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="24 jours de gourmandises">
+  <meta property="og:description" content="Un jour, une surprise, rien que pour toi ❤️">
+  <meta property="og:image" content="__SITE_URL__/assets/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Avent 2026">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="preload" href="assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Page de chargement -->
+  <div id="splash" aria-live="polite">
+    <div class="splash-star" aria-hidden="true">✦</div>
+    <p>Les gourmandises se préparent…</p>
+  </div>
+
+  <noscript>
+    <div class="noscript">Ce calendrier a besoin de JavaScript pour s'ouvrir. Active-le puis recharge la page 🎄</div>
+  </noscript>
+
+  <div class="bg" aria-hidden="true"><div class="bg-glow"></div><div class="bg-vignette"></div></div>
+
+  <div class="page">
+    <!-- Décor -->
+    <div class="fir fir-tl" data-fir aria-hidden="true"></div>
+    <div class="fir fir-tr" data-fir aria-hidden="true"></div>
+    <div id="garland" class="garland" aria-hidden="true"></div>
+
+    <div class="toolbar" role="toolbar" aria-label="Options">
+      <button id="btn-snow" class="tool" type="button" aria-pressed="true" title="Désactiver la neige" aria-label="Neige">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></g></svg>
+      </button>
+      <button id="btn-sound" class="tool" type="button" aria-pressed="false" title="Activer la musique" aria-label="Musique d'ambiance">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></g></svg>
+      </button>
+      <button id="btn-archive" class="tool" type="button" title="Revoir mes surprises" aria-label="Revoir mes surprises" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M12 8v12M3.5 12.5h17M12 8c-2-4-6-4-5.5-1.5S10 8 12 8zm0 0c2-4 6-4 5.5-1.5S14 8 12 8z"/></g></svg>
+      </button>
+      <button id="btn-share" class="tool" type="button" title="Partager" aria-label="Partager le calendrier">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></g></svg>
+      </button>
+    </div>
+
+    <main class="main">
+      <header class="hero">
+        <p class="hero-kicker"><span>Décembre 2026</span></p>
+        <h1 id="app-title" class="hero-title" tabindex="-1">24 jours de <em>gourmandises</em></h1>
+        <p class="hero-sub">Un jour, une surprise, rien que pour toi ❤️</p>
+      </header>
+
+      <!-- Compte à rebours avant le 1er décembre -->
+      <section id="hero-countdown" class="countdown-card" hidden aria-live="off">
+        <p class="countdown-label">Le calendrier s'ouvre dans</p>
+        <p id="hero-time" class="countdown-time" role="timer">--:--:--</p>
+        <p class="countdown-note">Chaque case se déverrouille à minuit. Les chips patientent déjà. 🥔</p>
+      </section>
+
+      <!-- Progression -->
+      <section class="progress" aria-label="Ta progression">
+        <p id="progress-title" class="honor" hidden></p>
+        <p id="progress-count" class="progress-count">0 surprise ouverte sur 24</p>
+        <div id="progress-track" class="track" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" aria-label="Surprises ouvertes">
+          <div id="progress-fill" class="fill"></div>
+          <span class="pmark" data-at="25" style="left:25%"></span>
+          <span class="pmark" data-at="50" style="left:50%"></span>
+          <span class="pmark" data-at="75" style="left:75%"></span>
+          <span class="pmark" data-at="100" style="left:100%"></span>
+        </div>
+        <p class="progress-line"><span id="progress-pct">0 %</span><span id="progress-days"></span></p>
+        <p id="progress-msg" class="progress-msg"></p>
+        <p id="progress-next" class="progress-next" role="timer"></p>
+      </section>
+
+      <ol id="calendar" class="calendar" aria-label="Les 24 cases du calendrier"></ol>
+
+      <!-- Bandeau final (24 cadeaux ouverts) -->
+      <section id="finale-banner" class="finale-banner" hidden>
+        <p class="finale-crown" aria-hidden="true">👑</p>
+        <h2>Mission croustillante accomplie !</h2>
+        <p>Les 24 surprises sont ouvertes. Tu peux les revoir quand tu veux.</p>
+        <div class="finale-actions">
+          <button id="btn-letter" type="button" class="btn btn-gold">Relire mon message 💌</button>
+          <button id="btn-archive-2" type="button" class="btn btn-ghost">Revoir toutes mes surprises</button>
+        </div>
+      </section>
+
+      <p id="storage-warning" class="warn" hidden>Ton navigateur n'autorise pas la sauvegarde : ta progression sera perdue si tu fermes la page.</p>
+    </main>
+
+    <footer class="footer">
+      <div class="ground" aria-hidden="true"></div>
+      <button id="snowman" class="snowman" type="button" aria-label="Bonhomme de neige : touche-le plusieurs fois">
+        <svg viewBox="0 0 120 170" aria-hidden="true">
+          <ellipse cx="60" cy="163" rx="40" ry="5" fill="rgba(0,0,0,.3)"/>
+          <circle cx="60" cy="125" r="38" fill="#FFF8EE"/><circle cx="60" cy="68" r="28" fill="#FFF8EE"/>
+          <path d="M40 66a20 20 0 0 1 40 0" fill="none"/>
+          <circle cx="60" cy="125" r="38" fill="url(#sm)"/><circle cx="60" cy="68" r="28" fill="url(#sm)"/>
+          <defs><radialGradient id="sm" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#9fb5c9" stop-opacity=".45"/></radialGradient></defs>
+          <path d="M33 80c14 10 40 10 54 0l3 10c-17 12-43 12-60 0z" fill="#8F2436"/><path d="M80 86l8 24 10-4-6-22z" fill="#8F2436"/>
+          <rect x="38" y="28" width="44" height="6" rx="3" fill="#1c1c1c"/><rect x="46" y="8" width="28" height="24" rx="4" fill="#1c1c1c"/><rect x="46" y="22" width="28" height="5" fill="#EAC77B"/>
+          <circle cx="51" cy="62" r="3" fill="#1c1c1c"/><circle cx="69" cy="62" r="3" fill="#1c1c1c"/>
+          <path d="M60 68l16 4-16 3z" fill="#F28C28"/>
+          <circle cx="60" cy="108" r="3.2" fill="#1c1c1c"/><circle cx="60" cy="124" r="3.2" fill="#1c1c1c"/><circle cx="60" cy="140" r="3.2" fill="#1c1c1c"/>
+          <path d="M24 108l-18-10M96 108l18-10" stroke="#5b3b22" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div id="snowman-bubble" class="bubble" role="status"></div>
+      <div class="fir fir-bl" data-fir aria-hidden="true"></div>
+      <div class="fir fir-br" data-fir aria-hidden="true"></div>
+      <p class="footer-text">Fait avec <button id="stitch-heart" type="button" class="heart-btn" aria-label="Un petit cœur bleu">💙</button> et beaucoup de chips</p>
+      <p class="footer-links"><button id="btn-intro" type="button" class="link-btn">✨ Revoir l'introduction</button></p>
+    </footer>
+  </div>
+
+  <!-- Père Noël (easter egg) -->
+  <button id="santa" class="santa" type="button" aria-label="Le Père Noël passe !" tabindex="-1"><span>🎅🛷</span></button>
+
+  <!-- Introduction animée -->
+  <section id="intro" class="intro" hidden role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-inner">
+      <p class="intro-star" aria-hidden="true">✦</p>
+      <h2 id="intro-title" class="intro-title"></h2>
+      <p id="intro-sub" class="intro-sub"></p>
+      <div id="intro-text" class="intro-text"></div>
+      <button id="intro-start" class="btn btn-gold btn-big" type="button"></button>
+    </div>
+  </section>
+
+  <!-- Ouverture d'un cadeau -->
+  <div id="gift-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="reveal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-inner">
+      <button class="modal-close" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div id="stage" class="stage" hidden>
+        <div class="rays"></div>
+        <div id="stage-gift" class="stage-gift"></div>
+        <button id="skip" class="link-btn skip" type="button">Passer l'animation</button>
+      </div>
+      <article id="reveal" class="reveal" hidden></article>
+      <article id="letter" class="letter" hidden></article>
+    </div>
+  </div>
+
+  <!-- Mes surprises -->
+  <div id="archive" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="archive-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-inner modal-list">
+      <button class="modal-close" type="button" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="archive-title" class="archive-title">Mes surprises</h2>
+      <ul id="archive-list" class="archive-list"></ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

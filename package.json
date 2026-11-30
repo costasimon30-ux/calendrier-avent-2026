@@ -1,0 +1,15 @@
+{
+  "name": "calendrier-avent-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Calendrier de l'Avent interactif 2026 (HTML/CSS/JS vanilla)",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "node tests/e2e.cjs",
+    "icons": "node scripts/icons.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
+  }
+}
